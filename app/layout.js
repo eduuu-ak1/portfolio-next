@@ -1,12 +1,17 @@
+import { Figtree } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import SmoothScroll from "@/components/SmoothScroll";
 import Preloader from "@/components/Preloader";
 
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
+const pixeloid = localFont({ src: "./fonts/PixeloidSans-Bold.ttf", weight: "700", variable: "--font-pixeloid" });
+
 export const metadata = {
-  title: "Edu Nitre — AI Automation for Small Business",
+  title: "Edu Nitre, AI Specialist",
   description:
-    "Edu Nitre replaces manual busywork with AI automation for small and service-based businesses — n8n workflows, AI agents, and the full-stack systems around them.",
+    "Edu Nitre is an AI Specialist who builds AI automations, games and animation. Walk up the tower, see the work and play the game.",
 };
 
 const THEME_BOOTSTRAP_SCRIPT = `
@@ -23,14 +28,8 @@ const THEME_BOOTSTRAP_SCRIPT = `
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${figtree.variable} ${pixeloid.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-bg text-ink antialiased">

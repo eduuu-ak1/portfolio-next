@@ -12,8 +12,6 @@ const NAV_LINKS = [
   { href: "/#skills", label: "Skills", key: "skills" },
 ];
 
-const NAVBAR_OFFSET = -96;
-
 function routeKeyForPath(pathname) {
   if (pathname === "/about") return "about";
   if (pathname === "/contact") return "contact";
@@ -67,7 +65,7 @@ export default function Navbar() {
     if (!target) return;
 
     if (typeof window !== "undefined" && window.__lenis) {
-      window.__lenis.scrollTo(target, { offset: NAVBAR_OFFSET, duration: 1.2 });
+      window.__lenis.scrollTo(target, { duration: 1.6 });
     } else {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -99,43 +97,38 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed top-0 z-50 flex w-full items-center justify-between px-6 py-6 md:px-12 lg:px-20">
+    <header className="fixed top-0 z-50 flex w-full items-center justify-between bg-bar px-[22px] py-3 md:px-[6vw]">
       <Link
         href="/"
         onClick={(e) => handleNavClick(e, "/")}
-        className="font-mono text-sm font-bold tracking-tight text-ink"
+        className="font-display text-lg text-ink"
       >
         Edu Nitre
       </Link>
 
-      <div className="hidden items-center gap-3 md:flex">
-        <div className="flex items-center gap-1 rounded-full border border-line bg-bg-alt/70 p-1.5 backdrop-blur-md">
+      <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className={`rounded-full px-4 py-2 font-mono text-sm transition-colors ${
-                activeKey === link.key
-                  ? "bg-ink/10 text-ink"
-                  : "text-ink-soft hover:bg-ink/5 hover:text-ink"
-              }`}
+              aria-current={activeKey === link.key ? "true" : undefined}
+              className="py-2 font-semibold text-ink decoration-2 underline-offset-8 hover:underline aria-[current]:underline"
             >
               {link.label}
             </Link>
           ))}
-        </div>
 
         <Link
           href="/contact"
           onClick={(e) => handleNavClick(e, "/contact")}
-          className="rounded-full bg-accent px-5 py-2.5 font-mono text-sm font-medium text-bg transition-transform hover:-translate-y-0.5"
+          className="btn"
         >
-          Send a Message
+          Send a message
         </Link>
 
         <ThemeToggle />
-      </div>
+      </nav>
 
       <div className="flex items-center gap-2 md:hidden">
         <ThemeToggle />
@@ -153,22 +146,22 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="absolute left-0 right-0 top-full border-t border-line bg-bg/95 px-6 py-4 backdrop-blur-md md:hidden">
-          <ul className="flex flex-col gap-4">
+        <div id="mobile-menu" className="absolute left-0 right-0 top-full bg-bar px-[22px] pb-5 md:hidden">
+          <ul className="flex flex-col">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`font-mono text-sm ${activeKey === link.key ? "text-accent" : "text-ink-soft"}`}
+                  className="block py-3 font-semibold text-ink"
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/contact" onClick={(e) => handleNavClick(e, "/contact")} className="font-mono text-sm text-accent">
-                Send a Message
+              <Link href="/contact" onClick={(e) => handleNavClick(e, "/contact")} className="block py-3 font-semibold text-ink">
+                Send a message
               </Link>
             </li>
           </ul>

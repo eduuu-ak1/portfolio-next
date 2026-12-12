@@ -1,9 +1,9 @@
 import AboutContent from "../../components/AboutContent";
 
 export const metadata = {
-  title: "About — Edu Nitre",
+  title: "About Edu Nitre, AI Specialist",
   description:
-    "About Edu Nitre — AI automation and full-stack developer for small and service-based businesses, based in General Santos City, Philippines.",
+    "Edu Nitre is an AI Specialist and BSIT graduate from General Santos City, Philippines, who builds AI automations, games and animation.",
 };
 
 export default function AboutPage() {
