@@ -11,7 +11,7 @@ const pixeloid = localFont({ src: "./fonts/PixeloidSans-Bold.ttf", weight: "700"
 export const metadata = {
   title: "Edu Nitre, AI Specialist",
   description:
-    "Edu Nitre is an AI Specialist who builds AI automations, games and animation. Walk up the tower, see the work and play the game.",
+    "Edu Nitre is an AI Specialist who makes AI videos, ad creatives and team automations.",
 };
 
 const THEME_BOOTSTRAP_SCRIPT = `

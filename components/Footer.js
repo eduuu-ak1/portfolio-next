@@ -2,8 +2,6 @@ import Link from "next/link";
 
 const PAGES = [
   ["Home", "/"],
-  ["Projects", "/#projects"],
-  ["Skills", "/#skills"],
   ["About", "/about"],
   ["Send a message", "/contact"],
 ];
@@ -28,9 +26,16 @@ export default function Footer() {
           <ul>
             {PAGES.map(([label, href]) => (
               <li key={href}>
-                <Link href={href} className="block py-1.5 text-ink-soft underline-offset-4 hover:text-ink hover:underline">
-                  {label}
-                </Link>
+                {href === "/" ? (
+                  // The homepage is its own static page, so it needs a full load.
+                  <a href="/" className="block py-1.5 text-ink-soft underline-offset-4 hover:text-ink hover:underline">
+                    {label}
+                  </a>
+                ) : (
+                  <Link href={href} className="block py-1.5 text-ink-soft underline-offset-4 hover:text-ink hover:underline">
+                    {label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

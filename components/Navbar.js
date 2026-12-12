@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
 
+// The homepage is its own static page, so links to it load it in full.
+const linkFor = (href) => (href === "/" ? "a" : Link);
+
 const NAV_LINKS = [
   { href: "/", label: "Home", key: "home" },
   { href: "/about", label: "About", key: "about" },
-  { href: "/#projects", label: "Projects", key: "projects" },
-  { href: "/#skills", label: "Skills", key: "skills" },
 ];
 
 function routeKeyForPath(pathname) {
@@ -20,37 +21,8 @@ function routeKeyForPath(pathname) {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [sectionKey, setSectionKey] = useState("home");
   const pathname = usePathname();
-  const activeKey = pathname === "/" ? sectionKey : routeKeyForPath(pathname);
-
-  // Track which homepage section is in view
-  useEffect(() => {
-    if (pathname !== "/") return undefined;
-
-    const sectionKeys = ["hero", "projects", "skills"];
-    const elements = sectionKeys
-      .map((id) => ({ id, el: document.getElementById(id) }))
-      .filter((s) => s.el);
-
-    if (elements.length === 0) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const key = entry.target.id === "hero" ? "home" : entry.target.id;
-            setSectionKey(key);
-          }
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
-    );
-
-    elements.forEach(({ el }) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, [pathname]);
+  const activeKey = routeKeyForPath(pathname);
 
   function scrollToTop() {
     if (typeof window !== "undefined" && window.__lenis) {
@@ -60,55 +32,27 @@ export default function Navbar() {
     }
   }
 
-  function scrollToHash(hash) {
-    const target = document.querySelector(hash);
-    if (!target) return;
-
-    if (typeof window !== "undefined" && window.__lenis) {
-      window.__lenis.scrollTo(target, { duration: 1.6 });
-    } else {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
-
   function handleNavClick(e, href) {
-    const [path, hash] = href.split("#");
-    const targetPath = path || "/";
-
     setOpen(false);
-
-    if (hash) {
-      // Anchor link (Projects / Skills)
-      if (pathname === targetPath) {
-        // Already on the homepage: scroll directly, never jump to top first
-        e.preventDefault();
-        scrollToHash(`#${hash}`);
-      }
-      // If on a different page, let Link navigate normally to "/#hash"
-      return;
-    }
-
-    // Plain page link (Home / About)
-    if (pathname === targetPath) {
+    if (pathname === href) {
       e.preventDefault();
       scrollToTop();
     }
-    // Otherwise let Link navigate normally
   }
 
   return (
     <header className="fixed top-0 z-50 flex w-full items-center justify-between bg-bar px-[22px] py-3 md:px-[6vw]">
-      <Link
-        href="/"
-        onClick={(e) => handleNavClick(e, "/")}
+      <a href="/"
         className="font-display text-lg text-ink"
       >
         Edu Nitre
-      </Link>
+      </a>
 
       <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
-          {NAV_LINKS.map((link) => (
-            <Link
+          {NAV_LINKS.map((link) => {
+            const Item = linkFor(link.href);
+            return (
+            <Item
               key={link.href}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
@@ -116,8 +60,9 @@ export default function Navbar() {
               className="py-2 font-semibold text-ink decoration-2 underline-offset-8 hover:underline aria-[current]:underline"
             >
               {link.label}
-            </Link>
-          ))}
+            </Item>
+            );
+          })}
 
         <Link
           href="/contact"
@@ -148,17 +93,20 @@ export default function Navbar() {
       {open && (
         <div id="mobile-menu" className="absolute left-0 right-0 top-full bg-bar px-[22px] pb-5 md:hidden">
           <ul className="flex flex-col">
-            {NAV_LINKS.map((link) => (
+            {NAV_LINKS.map((link) => {
+              const Item = linkFor(link.href);
+              return (
               <li key={link.href}>
-                <Link
+                <Item
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className="block py-3 font-semibold text-ink"
                 >
                   {link.label}
-                </Link>
+                </Item>
               </li>
-            ))}
+              );
+            })}
             <li>
               <Link href="/contact" onClick={(e) => handleNavClick(e, "/contact")} className="block py-3 font-semibold text-ink">
                 Send a message
