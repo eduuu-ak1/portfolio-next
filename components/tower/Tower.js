@@ -5,10 +5,8 @@ import Link from "next/link";
 import GameDialog from "./GameDialog";
 import FilmDialog from "./FilmDialog";
 
-const NOTELY_URL = "https://notely-edu.vercel.app/";
-
 const SKILLS = [
-  ["AI and automation", "AI agents, workflow design, webhooks and integrations, Cal.com and CRM automation"],
+  ["AI and automation", "AI agents, workflow design, webhooks and integrations"],
   ["AI models", "Google Gemini, Anthropic, OpenAI"],
   ["Games", "Godot, game mechanics, level design, interface design"],
   ["Animation", "Motion graphics, video editing, sound design, Three.js"],
@@ -79,7 +77,7 @@ export default function Tower() {
           getProgress,
           calm: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
           night: isDark(),
-          onPick: (name) => (name === "notely" ? window.open(NOTELY_URL, "_blank", "noopener") : setDialog(name)),
+          onPick: setDialog,
         });
         tower.current = made;
         setView("ready");
@@ -131,33 +129,6 @@ export default function Tower() {
         </section>
 
         <div id="projects">
-          <section data-stop>
-            <div className="story-text">
-              <h2>AI that clears the inbox</h2>
-              <p>
-                It reads every email, answers the simple ones in seconds and passes the hard ones to a person. Good
-                leads get a booked call, and the rest get a follow-up.
-              </p>
-              <p className="made-with">Made with AI agents, OpenAI, Gmail, Cal.com and Google Sheets.</p>
-            </div>
-          </section>
-
-          <section data-stop>
-            <div className="story-text">
-              <h2>Notely</h2>
-              <p>
-                Upload a long video or PDF and get study notes back, sorted by topic, with key points and definitions. I
-                built the whole app alone, and it is live.
-              </p>
-              <p className="made-with">Made with React, Node.js, Google Gemini and Docker.</p>
-              <div className="row">
-                <a href={NOTELY_URL} target="_blank" rel="noopener noreferrer" className="btn">
-                  Open Notely
-                </a>
-              </div>
-            </div>
-          </section>
-
           <section data-stop>
             <div className="story-text">
               <h2>Tower of Knowledge</h2>

@@ -18,7 +18,7 @@ const NIGHT = { hemi: "#7f8be0", ground: "#231a45", hemiI: 0.75, sun: "#9fb2ff",
 
 /**
  * Builds the tower inside `host` and returns its controls.
- * `getProgress` gives the current stop: 0 = outside, 1..4 = floors, 5 = side, 6 = roof.
+ * `getProgress` gives the current stop: 0 = outside, 1 = arcade, 2 = cinema, 3 = side, 4 = roof.
  */
 export function createTower(host, { getProgress, onPick, calm, night }) {
   const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
@@ -208,7 +208,7 @@ export function createTower(host, { getProgress, onPick, calm, night }) {
   beaconLight.position.set(0, 1, 1);
   beacon.add(beaconLight);
 
-  /* ---------- floor 1: the robot that sorts mail ---------- */
+  /* ---------- floor 1: the robot ---------- */
   const f1 = group(tower, 0, 0.55, 0);
   box(f1, 5.4, 0.16, 0.95, belt, 0, 0.95, 0.9);
   for (let i = 0; i < 5; i++) box(f1, 0.14, 0.9, 0.7, stone2, -2.4 + i * 1.2, 0.45, 0.9);
@@ -236,7 +236,7 @@ export function createTower(host, { getProgress, onPick, calm, night }) {
   box(f1, 1, 0.7, 0.9, green, 2.05, 0.35, 2.02);
   box(f1, 1, 0.7, 0.9, red, 0.8, 0.35, 2.02);
 
-  /* ---------- floor 2: the Notely library ---------- */
+  /* ---------- floor 2: the library ---------- */
   const f2 = group(tower, 0, H + 0.55, 0);
   box(f2, 5.5, 3.5, 0.1, belt, 0, 1.75, -2.06);
   for (let r = 0; r < 5; r++) box(f2, 5.5, 0.1, 0.62, wood, 0, 0.12 + r * 0.82, -1.75);
@@ -259,8 +259,6 @@ export function createTower(host, { getProgress, onPick, calm, night }) {
   box(f2, 2.75, 1.5, 0.12, belt, 0, 2.03, 0.1);
   box(f2, 0.26, 0.3, 0.2, belt, 0, 1.17, 0.05);
   box(f2, 0.95, 0.06, 0.5, belt, 0, 1.05, 0.1);
-  const notely = add(f2, new T.PlaneGeometry(2.6, 1.366), screenMat(picture("/tower/notely.webp")), 0, 2.03, 0.17);
-  notely.castShadow = false;
   for (let i = 0; i < 4; i++) box(f2, 0.62, 0.1, 0.46, M(bookColors[i]), 1.62, 1.07 + i * 0.1, 0.42).rotation.y = i * 0.25;
   box(f2, 0.7, 0.16, 0.55, paper, -1.65, 1.1, 0.45);
   const pages = Array.from({ length: 3 }, () => {
@@ -283,7 +281,7 @@ export function createTower(host, { getProgress, onPick, calm, night }) {
   box(f3, 1.86, 2, 0.9, cab, 0, 2.2, -0.3);
   box(f3, 1.86, 0.36, 1.5, trim, 0, 3.14, 0.03);
   box(f3, 1.86, 0.1, 0.62, cab, 0, 1.5, 0.78).rotation.x = 0.3;
-  const game = add(f3, new T.PlaneGeometry(1.7, 0.96), screenMat(videoTexture("/tower/arcade.mp4", 3)), 0, 2.28, 0.56);
+  const game = add(f3, new T.PlaneGeometry(1.7, 0.96), screenMat(videoTexture("/tower/arcade.mp4", 1)), 0, 2.28, 0.56);
   game.rotation.x = -0.19;
   game.castShadow = false;
   cyl(f3, 0.035, 0.035, 0.3, 8, trim, -0.5, 1.7, 0.78);
@@ -298,7 +296,7 @@ export function createTower(host, { getProgress, onPick, calm, night }) {
   /* ---------- floor 4: the cinema ---------- */
   const f4 = group(tower, 0, 3 * H + 0.55, 0);
   box(f4, 4.1, 2.4, 0.12, belt, -0.55, 2.05, -1.95);
-  const film = add(f4, new T.PlaneGeometry(3.9, 2.19), screenMat(videoTexture("/tower/cinema.mp4", 4)), -0.55, 2.05, -1.88);
+  const film = add(f4, new T.PlaneGeometry(3.9, 2.19), screenMat(videoTexture("/tower/cinema.mp4", 2)), -0.55, 2.05, -1.88);
   film.castShadow = false;
   for (let i = 0; i < 3; i++) {
     box(f4, 0.8, 0.2, 0.7, red, -1.75 + i * 1.15, 0.55, 1.35);
@@ -317,8 +315,6 @@ export function createTower(host, { getProgress, onPick, calm, night }) {
   /* ---------- camera stops ---------- */
   const spots = [
     V(-6.1, 2.05, 13.6),
-    V(-2, 1.85, 1.7),
-    V(2.2, H + 1.85, 1.75),
     V(-1.75, 2 * H + 1.85, 1.2),
     V(2.15, 3 * H + 1.85, 0.5),
     V(-0.6, TOP + 1.6, 2),
@@ -326,8 +322,6 @@ export function createTower(host, { getProgress, onPick, calm, night }) {
   ];
   const shots = [
     [V(-4, 7.6, 50), V(-1, 10.7, 0)],
-    [V(-3.6, 4.6, 14.5), V(0, 2.7, 0)],
-    [V(2.6, H + 3.9, 14), V(0, H + 2.5, 0)],
     [V(3.2, 2 * H + 4, 13.6), V(0, 2 * H + 2.5, 0)],
     [V(-3, 3 * H + 4, 14.2), V(0, 3 * H + 2.5, 0)],
     [V(-20, TOP + 5, 21), V(-1.2, TOP - 0.5, 0)],
@@ -464,9 +458,8 @@ export function createTower(host, { getProgress, onPick, calm, night }) {
   const ray = new T.Raycaster();
   const at = new T.Vector2();
   const targets = [
-    { mesh: notely, stop: 2, name: "notely" },
-    { mesh: game, stop: 3, name: "game" },
-    { mesh: film, stop: 4, name: "film" },
+    { mesh: game, stop: 1, name: "game" },
+    { mesh: film, stop: 2, name: "film" },
   ];
   const hit = (e) => {
     const r = renderer.domElement.getBoundingClientRect();
